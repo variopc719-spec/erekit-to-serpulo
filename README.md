@@ -8,12 +8,6 @@ exclusivos de Erekir se omiten para no bloquear el árbol en Serpulo. Los costes
 de investigación que usan beryllium, tungsten, oxide o carbide se traducen por
 defecto a materiales disponibles en Serpulo.
 
-También añade dos extractores de recursos de Erekir al árbol de Serpulo:
-**Extractor de berilio** y **Extractor de tungsteno**. A diferencia de una
-minadora normal, sintetizan su recurso asignado sin necesitar vetas. Son
-bloques nativos de producción de Mindustry y no usan subclases JavaScript.
-El extractor de tungsteno requiere más progresión, energía y materiales.
-
 Si **Creative Crimes** está activo, el mod muestra su fuente infinita de
 objetos de Erekir en Serpulo y adapta su coste de construcción a cobre y plomo.
 Creative Crimes es opcional; sin ese mod, la integración simplemente no se
@@ -24,8 +18,6 @@ activa.
 1. Copia esta carpeta en `Mindustry/mods/`.
 2. Activa **Erekir en Serpulo** desde el menú Mods y reinicia el juego.
 3. Entra al árbol tecnológico de Serpulo para encontrar la rama copiada.
-4. Investiga el taladro de plasma para desbloquear el extractor de berilio y
-   el taladro de plasma grande para el extractor de tungsteno.
 
 ## Editar recetas y costes
 

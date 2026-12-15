@@ -1,15 +1,14 @@
 var TechTree = Packages.mindustry.content.TechTree;
 var Planets = Packages.mindustry.content.Planets;
-var Blocks = Packages.mindustry.content.Blocks;
+var GenericCrafter = Packages.mindustry.world.blocks.production.GenericCrafter;
+var ConsumeItems = Packages.mindustry.world.consumers.ConsumeItems;
+var ConsumeLiquidBase = Packages.mindustry.world.consumers.ConsumeLiquidBase;
+var ConsumeLiquids = Packages.mindustry.world.consumers.ConsumeLiquids;
 var Items = Packages.mindustry.content.Items;
 var SectorPreset = Packages.mindustry.type.SectorPreset;
 var Item = Packages.mindustry.type.Item;
 var ItemStack = Packages.mindustry.type.ItemStack;
 var LiquidStack = Packages.mindustry.type.LiquidStack;
-var GenericCrafter = Packages.mindustry.world.blocks.production.GenericCrafter;
-var ConsumeItems = Packages.mindustry.world.consumers.ConsumeItems;
-var ConsumeLiquidBase = Packages.mindustry.world.consumers.ConsumeLiquidBase;
-var ConsumeLiquids = Packages.mindustry.world.consumers.ConsumeLiquids;
 var Jval = Packages.arc.util.serialization.Jval;
 
 var mod = Vars.mods.getMod("erekir-serpulo");
@@ -285,45 +284,7 @@ function enableCreativeCrimesOnSerpulo() {
     sourceNode.planet = Planets.serpulo;
 }
 
-function attachExtractorToSerpulo(blockName, parentBlock) {
-    var block = Vars.content.block("erekir-serpulo-" + blockName);
-    if (block == null) {
-        throw new Error("No se encontró el bloque '" + blockName + "'.");
-    }
-
-    var node = TechTree.all.find(function(candidate) {
-        return candidate.content == block;
-    });
-    var parent = TechTree.all.find(function(candidate) {
-        return candidate.content == parentBlock && candidate.planet == Planets.serpulo;
-    });
-    if (parent == null) {
-        throw new Error("No se encontró el nodo de investigación de Serpulo para '" + parentBlock.name + "'.");
-    }
-
-    if (node == null) {
-        node = new TechTree.TechNode(null, block, block.researchRequirements());
-    }
-    if (node.parent != null) {
-        node.parent.children.remove(node);
-    }
-
-    node.parent = parent;
-    node.depth = parent.depth + 1;
-    node.researchCostMultipliers = parent.researchCostMultipliers;
-    node.planet = Planets.serpulo;
-    if (!parent.children.contains(node)) {
-        parent.children.add(node);
-    }
-}
-
-function initializeModCompatibility() {
-    attachExtractorToSerpulo("beryllium-extractor", Blocks.plasmaBore);
-    attachExtractorToSerpulo("tungsten-extractor", Blocks.largePlasmaBore);
-    enableCreativeCrimesOnSerpulo();
-}
-
 applyBuildCosts();
 applyProductionRecipes();
 addErekirTreeToSerpulo();
-Events.on(Packages.mindustry.game.EventType.ContentInitEvent, cons(initializeModCompatibility));
+Events.on(Packages.mindustry.game.EventType.ContentInitEvent, cons(enableCreativeCrimesOnSerpulo));
