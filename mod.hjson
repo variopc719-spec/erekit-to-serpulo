@@ -1,0 +1,5 @@
+name: "erekir-serpulo"
+displayName: "Erekir en Serpulo"
+description: "Integra la rama tecnológica de Erekir en Serpulo, permite editar costes y recetas, añade extractores de berilio y tungsteno sin vetas y compatibilidad opcional con Creative Crimes."
+version: "1.0"
+minGameVersion: "146"

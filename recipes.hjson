@@ -1,0 +1,54 @@
+{
+  "researchItemMap": {
+    "beryllium": "titanium",
+    "tungsten": "titanium",
+    "oxide": "silicon",
+    "carbide": "plastanium"
+  },
+  "buildCosts": {
+    "silicon-arc-furnace": [
+      { "item": "copper", "amount": 70 },
+      { "item": "graphite", "amount": 80 }
+    ],
+    "carbide-crucible": [
+      { "item": "titanium", "amount": 110 },
+      { "item": "thorium", "amount": 150 },
+      { "item": "graphite", "amount": 60 }
+    ],
+    "surge-crucible": [
+      { "item": "silicon", "amount": 100 },
+      { "item": "graphite", "amount": 80 },
+      { "item": "titanium", "amount": 80 },
+      { "item": "plastanium", "amount": 80 }
+    ]
+  },
+  "production": {
+    "carbide-crucible": {
+      "inputs": {
+        "items": [
+          { "item": "titanium", "amount": 2 },
+          { "item": "graphite", "amount": 3 }
+        ]
+      },
+      "outputs": {
+        "items": [
+          { "item": "carbide", "amount": 1 }
+        ]
+      }
+    },
+    "surge-crucible": {
+      "inputs": {
+        "items": [
+          { "item": "copper", "amount": 4 },
+          { "item": "lead", "amount": 3 },
+          { "item": "silicon", "amount": 2 }
+        ]
+      },
+      "outputs": {
+        "items": [
+          { "item": "surge-alloy", "amount": 1 }
+        ]
+      }
+    }
+  }
+}
