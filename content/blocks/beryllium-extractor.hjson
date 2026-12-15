@@ -1,0 +1,21 @@
+type: GenericCrafter
+category: production
+size: 2
+requirements: [
+  copper/25
+  graphite/20
+]
+consumes: {
+  power: 0.3
+}
+outputItem: beryllium/1
+craftTime: 180
+itemCapacity: 20
+research: {
+  parent: plasma-bore
+  planet: serpulo
+  requirements: [
+    copper/100
+    graphite/60
+  ]
+}

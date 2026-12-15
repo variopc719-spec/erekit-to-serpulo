@@ -1,0 +1,23 @@
+type: GenericCrafter
+category: production
+size: 3
+requirements: [
+  titanium/80
+  silicon/50
+  graphite/40
+]
+consumes: {
+  power: 0.8
+}
+outputItem: tungsten/1
+craftTime: 150
+itemCapacity: 45
+research: {
+  parent: large-plasma-bore
+  planet: serpulo
+  requirements: [
+    titanium/500
+    silicon/350
+    graphite/250
+  ]
+}

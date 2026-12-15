@@ -2,12 +2,10 @@ var TechTree = Packages.mindustry.content.TechTree;
 var Planets = Packages.mindustry.content.Planets;
 var Blocks = Packages.mindustry.content.Blocks;
 var Items = Packages.mindustry.content.Items;
-var Category = Packages.mindustry.type.Category;
 var SectorPreset = Packages.mindustry.type.SectorPreset;
 var Item = Packages.mindustry.type.Item;
 var ItemStack = Packages.mindustry.type.ItemStack;
 var LiquidStack = Packages.mindustry.type.LiquidStack;
-var Drill = Packages.mindustry.world.blocks.production.Drill;
 var GenericCrafter = Packages.mindustry.world.blocks.production.GenericCrafter;
 var ConsumeItems = Packages.mindustry.world.consumers.ConsumeItems;
 var ConsumeLiquidBase = Packages.mindustry.world.consumers.ConsumeLiquidBase;
@@ -262,67 +260,6 @@ function addErekirTreeToSerpulo() {
     cloneTechNode(erekirTree, serpuloTree);
 }
 
-function createResourceDrill(name, output, size, tier, drillTime, power, requirements, researchCost) {
-    var drill = extend(Drill, name, {
-        canMine: function(tile) {
-            return tile != null && tile.floor() != null &&
-                tile.floor().hasSurface() && !tile.block().isStatic();
-        },
-        getDrop: function(tile) {
-            return output;
-        }
-    });
-
-    drill.category = Category.production;
-    drill.setupRequirements(Category.production, requirements);
-    drill.researchCost = researchCost;
-    drill.size = size;
-    drill.tier = tier;
-    drill.drillTime = drillTime;
-    drill.itemCapacity = size * size * 5;
-    drill.consumePower(power);
-    return drill;
-}
-
-function addSerpuloResourceDrills() {
-    var berylliumDrill = createResourceDrill(
-        "serpulo-beryllium-extractor",
-        Items.beryllium,
-        2,
-        3,
-        180,
-        0.3,
-        ItemStack.with(Items.copper, 25, Items.graphite, 20),
-        ItemStack.with(Items.copper, 100, Items.graphite, 60)
-    );
-    var tungstenDrill = createResourceDrill(
-        "serpulo-tungsten-extractor",
-        Items.tungsten,
-        3,
-        5,
-        150,
-        0.8,
-        ItemStack.with(Items.titanium, 80, Items.silicon, 50, Items.graphite, 40),
-        ItemStack.with(Items.titanium, 500, Items.silicon, 350, Items.graphite, 250)
-    );
-
-    var berylliumParent = TechTree.all.find(function(node) {
-        return node.content == Blocks.plasmaBore && node.planet == Planets.serpulo;
-    });
-    var tungstenParent = TechTree.all.find(function(node) {
-        return node.content == Blocks.largePlasmaBore && node.planet == Planets.serpulo;
-    });
-
-    if (berylliumParent == null || tungstenParent == null) {
-        throw new Error("No se encontraron los nodos de perforación de Erekir en Serpulo.");
-    }
-
-    var berylliumNode = new TechTree.TechNode(berylliumParent, berylliumDrill, berylliumDrill.researchRequirements());
-    berylliumNode.planet = Planets.serpulo;
-    var tungstenNode = new TechTree.TechNode(tungstenParent, tungstenDrill, tungstenDrill.researchRequirements());
-    tungstenNode.planet = Planets.serpulo;
-}
-
 function enableCreativeCrimesOnSerpulo() {
     var creativeCrimes = Vars.mods.getMod("creative-crimes");
     if (creativeCrimes == null || !creativeCrimes.enabled()) return;
@@ -348,16 +285,45 @@ function enableCreativeCrimesOnSerpulo() {
     sourceNode.planet = Planets.serpulo;
 }
 
+function attachExtractorToSerpulo(blockName, parentBlock) {
+    var block = Vars.content.block("erekir-serpulo-" + blockName);
+    if (block == null) {
+        throw new Error("No se encontró el bloque '" + blockName + "'.");
+    }
+
+    var node = TechTree.all.find(function(candidate) {
+        return candidate.content == block;
+    });
+    var parent = TechTree.all.find(function(candidate) {
+        return candidate.content == parentBlock && candidate.planet == Planets.serpulo;
+    });
+    if (parent == null) {
+        throw new Error("No se encontró el nodo de investigación de Serpulo para '" + parentBlock.name + "'.");
+    }
+
+    if (node == null) {
+        node = new TechTree.TechNode(null, block, block.researchRequirements());
+    }
+    if (node.parent != null) {
+        node.parent.children.remove(node);
+    }
+
+    node.parent = parent;
+    node.depth = parent.depth + 1;
+    node.researchCostMultipliers = parent.researchCostMultipliers;
+    node.planet = Planets.serpulo;
+    if (!parent.children.contains(node)) {
+        parent.children.add(node);
+    }
+}
+
+function initializeModCompatibility() {
+    attachExtractorToSerpulo("beryllium-extractor", Blocks.plasmaBore);
+    attachExtractorToSerpulo("tungsten-extractor", Blocks.largePlasmaBore);
+    enableCreativeCrimesOnSerpulo();
+}
+
 applyBuildCosts();
 applyProductionRecipes();
 addErekirTreeToSerpulo();
-addSerpuloResourceDrills();
-var creativeIntegrationChecked = false;
-function initializeCreativeIntegration() {
-    if (creativeIntegrationChecked) return;
-    enableCreativeCrimesOnSerpulo();
-    creativeIntegrationChecked = true;
-}
-
-Events.on(Packages.mindustry.game.EventType.ClientLoadEvent, cons(initializeCreativeIntegration));
-Events.on(Packages.mindustry.game.EventType.WorldLoadEvent, cons(initializeCreativeIntegration));
+Events.on(Packages.mindustry.game.EventType.ContentInitEvent, cons(initializeModCompatibility));
